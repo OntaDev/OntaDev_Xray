@@ -10,10 +10,8 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Component
@@ -36,14 +34,14 @@ public class PrefsSubCommand extends SubCommand {
 
     @Override
     public List<String> complete(CommandSender sender, String... args) {
-        if (args.length == 1) return CommandArgs.startingWith(ACTIONS.stream(), args[0]);
+        if (args.length == 1) return new ArrayList<>(ACTIONS);
 
         String action = args[0].toLowerCase();
         if (args.length == 2 && (action.equals("toggle") || action.equals("color"))) {
-            return CommandArgs.startingWith(listedNames(), args[1]);
+            return listedNames().collect(Collectors.toList());
         }
         if (args.length == 3 && action.equals("color")) {
-            return CommandArgs.startingWith(Stream.concat(CommandArgs.colorNames().stream(), Stream.of("reset")), args[2]);
+            return Stream.concat(CommandArgs.colorNames().stream(), Stream.of("reset")).collect(Collectors.toList());
         }
         return Collections.emptyList();
     }

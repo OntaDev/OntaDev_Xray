@@ -11,9 +11,11 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Component
@@ -36,17 +38,17 @@ public class MaterialsSubCommand extends SubCommand {
 
     @Override
     public List<String> complete(CommandSender sender, String... args) {
-        if (args.length == 1) return CommandArgs.startingWith(ACTIONS.stream(), args[0]);
+        if (args.length == 1) return new ArrayList<>(ACTIONS);
 
         String action = args[0].toLowerCase();
         if (args.length == 2) {
             if (action.equals("add")) return CommandArgs.blockNames(args[1]);
             if (action.equals("remove") || action.equals("color")) {
-                return CommandArgs.startingWith(listedNames(), args[1]);
+                return listedNames().collect(Collectors.toList());
             }
         }
         if (args.length == 3 && (action.equals("add") || action.equals("color"))) {
-            return CommandArgs.startingWith(CommandArgs.colorNames().stream(), args[2]);
+            return new ArrayList<>(CommandArgs.colorNames());
         }
         return Collections.emptyList();
     }
@@ -172,6 +174,7 @@ public class MaterialsSubCommand extends SubCommand {
         return materialManager.getAll().stream().map(entry -> entry.getMaterial().name().toLowerCase());
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private boolean canEdit(CommandSender sender) {
         if (sender.hasPermission("lamp.materials.edit")) return true;
         sender.sendMessage(ChatColor.RED + "У вас нет прав изменять список материалов (lamp.materials.edit).");

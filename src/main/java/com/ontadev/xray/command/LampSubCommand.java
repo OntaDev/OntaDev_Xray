@@ -43,13 +43,13 @@ public class LampSubCommand extends SubCommand {
 
     @Override
     public List<String> complete(CommandSender sender, String... args) {
-        if (args.length == 1) return CommandArgs.startingWith(ACTIONS.stream(), args[0]);
+        if (args.length == 1) return new ArrayList<>(ACTIONS);
 
         String action = args[0].toLowerCase();
-        if (args.length == 2 && action.equals("forall")) return CommandArgs.startingWith(List.of("on", "off").stream(), args[1]);
-        if (args.length == 2 && action.equals("material")) return CommandArgs.startingWith(List.of("list", "add", "remove").stream(), args[1]);
+        if (args.length == 2 && action.equals("forall")) return List.of("on", "off");
+        if (args.length == 2 && action.equals("material")) return List.of("list", "add", "remove");
         if (args.length == 3 && action.equals("material")) {
-            return CommandArgs.startingWith(materialManager.getAll().stream().map(e -> e.getMaterial().name().toLowerCase()), args[2]);
+            return materialManager.getAll().stream().map(e -> e.getMaterial().name().toLowerCase()).collect(Collectors.toList());
         }
         return Collections.emptyList();
     }

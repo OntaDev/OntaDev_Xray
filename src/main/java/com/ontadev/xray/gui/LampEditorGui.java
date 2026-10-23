@@ -227,7 +227,7 @@ public class LampEditorGui extends AbstractMenu {
             if (currentLamp == null) return;
 
             List<Integer> ids = new ArrayList<>(lampDataService.getMaterialIds(currentLamp));
-            if (!ids.remove((Integer) entry.getId())) {
+            if (!ids.remove(entry.getId())) {
                 ids.add(entry.getId());
             }
 
@@ -239,6 +239,7 @@ public class LampEditorGui extends AbstractMenu {
         return item;
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private boolean requireEditPermission(Player player) {
         if (player.hasPermission("lamp.lamp.edit")) return true;
         player.sendMessage(ChatColor.RED + "У вас нет прав изменять параметры лампы (lamp.lamp.edit).");

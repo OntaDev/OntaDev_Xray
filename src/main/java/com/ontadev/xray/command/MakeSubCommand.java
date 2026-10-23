@@ -35,9 +35,7 @@ public class MakeSubCommand extends SubCommand {
     @Override
     public List<String> complete(CommandSender sender, String... args) {
         if (args.length != 1) return Collections.emptyList();
-
-        String typed = args[0].toLowerCase(Locale.ROOT);
-        return Stream.of("lamp", "fuel").filter(kind -> kind.startsWith(typed)).collect(Collectors.toList());
+        return Stream.of("lamp", "fuel").collect(Collectors.toList());
     }
 
     @Override
@@ -53,7 +51,7 @@ public class MakeSubCommand extends SubCommand {
 
         Player player = (Player) sender;
         ItemStack held = player.getInventory().getItemInMainHand();
-        if (held == null || held.getType() == Material.AIR) {
+        if (held.getType() == Material.AIR) {
             sender.sendMessage(ChatColor.RED + "Возьмите в руку предмет, который хотите превратить.");
             return;
         }

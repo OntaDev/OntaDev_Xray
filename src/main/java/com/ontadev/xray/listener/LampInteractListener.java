@@ -2,6 +2,7 @@ package com.ontadev.xray.listener;
 
 import com.ontadev.libs.ioc.annotation.AutoListener;
 import com.ontadev.libs.ioc.annotation.stereotype.Component;
+import com.ontadev.libs.message.Message;
 import com.ontadev.xray.gui.LampEditorGui;
 import com.ontadev.xray.gui.PlayerMaterialsGui;
 import com.ontadev.xray.service.CooldownService;
@@ -9,8 +10,7 @@ import com.ontadev.xray.service.FuelService;
 import com.ontadev.xray.service.HandItems;
 import com.ontadev.xray.service.HighlightManager;
 import com.ontadev.xray.service.LampDataService;
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
+import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -25,6 +25,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 @Component
 @AutoListener
+@RequiredArgsConstructor
 public class LampInteractListener implements Listener {
     private final LampDataService lampDataService;
     private final CooldownService cooldownService;
@@ -33,21 +34,7 @@ public class LampInteractListener implements Listener {
     private final PlayerMaterialsGui playerMaterialsGui;
     private final LampEditorGui lampEditorGui;
 
-    public LampInteractListener(
-            LampDataService lampDataService,
-            CooldownService cooldownService,
-            FuelService fuelService,
-            HighlightManager highlightManager,
-            PlayerMaterialsGui playerMaterialsGui,
-            LampEditorGui lampEditorGui
-    ) {
-        this.lampDataService = lampDataService;
-        this.cooldownService = cooldownService;
-        this.fuelService = fuelService;
-        this.highlightManager = highlightManager;
-        this.playerMaterialsGui = playerMaterialsGui;
-        this.lampEditorGui = lampEditorGui;
-    }
+
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
@@ -80,12 +67,12 @@ public class LampInteractListener implements Listener {
         }
 
         if (lampDataService.isLamp(mainHand)) {
-            event.setCancelled(useLamp(player, EquipmentSlot.HAND, mainHand, rightClick, leftClickAir) || event.isCancelled());
+            if (useLamp(player, EquipmentSlot.HAND, mainHand, rightClick, leftClickAir)) event.setCancelled(true);
             return;
         }
 
         if (leftClickAir && isEmpty(mainHand) && lampDataService.isLamp(offHand)) {
-            event.setCancelled(useLamp(player, EquipmentSlot.OFF_HAND, offHand, false, true) || event.isCancelled());
+            if (useLamp(player, EquipmentSlot.OFF_HAND, offHand, false, true)) event.setCancelled(true);
         }
     }
 
@@ -122,7 +109,7 @@ public class LampInteractListener implements Listener {
 
         if (highlightManager.isActive(player.getUniqueId())) {
             highlightManager.stop(player);
-            showMessage(player, ChatColor.YELLOW + "Лампа выключена");
+            new Message("<yellow>Лампа выключена</yellow>").sendActionBar(player);
             return;
         }
 
@@ -146,13 +133,6 @@ public class LampInteractListener implements Listener {
 
         highlightManager.start(player, hand);
         fuelService.showCharge(player, lamp);
-    }
-
-    private void showMessage(Player player, String text) {
-        Player.Spigot spigot = player.spigot();
-        if (spigot == null) return;
-
-        spigot.sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(text));
     }
 
     private void openPlayerMaterials(Player player) {

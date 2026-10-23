@@ -18,9 +18,9 @@ xray-лампа для Paper: предмет, который подсвечив�
 
 ## Требования
 
-- Paper 1.16.5 - 1.19.4 (`api-version: 1.16`); Adventure берётся из Paper. На Spigot его нужно обеспечить отдельно (требование OntaDev_Libs 0.2.8)
+- Paper 1.16.5 - 1.19.4 (`api-version: 1.16`) с поддержкой Adventure
 - Java 11+
-- [OntaDev_Libs](https://github.com/OntaDev/OntaDev_Libs) 0.2.8+ (отдельным плагином; NBT-API входит в него)
+- [OntaDev_Libs](https://github.com/OntaDev/OntaDev_Libs) 0.2.15+ (отдельный плагин, включает NBT-API и требует LuckPerms)
 - [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) 5.x
 
 Игроки на более новых клиентах подключаются к старым серверам через [ViaVersion](https://viaversion.com).
@@ -106,10 +106,9 @@ Shift+кликом по нему в своём инвентаре либо кл�
 
 ## Сборка
 
-Нужны JDK 11+ и Maven; OntaDev_Libs ставится в локальный репозиторий:
+Нужны JDK 11+ и Maven. Выполните `mvn clean install` в корне исходников OntaDev_Libs версии 0.2.15, чтобы установить библиотеку и её модули в локальный репозиторий Maven. Затем соберите Xray:
 
 ```bash
-mvn install:install-file -Dfile=OntaDev_Libs.jar -DgroupId=com.ontadev -DartifactId=libs -Dversion=0.2.8 -Dpackaging=jar
 mvn clean package
 ```
 

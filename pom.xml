@@ -6,7 +6,7 @@
 
     <groupId>com.ontadev</groupId>
     <artifactId>ontadev-xray</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
 
     <name>OntaDev_Xray</name>
@@ -91,7 +91,7 @@
         <dependency>
             <groupId>com.ontadev</groupId>
             <artifactId>libs</artifactId>
-            <version>0.2.8</version>
+            <version>0.2.15</version>
             <scope>provided</scope>
         </dependency>
 

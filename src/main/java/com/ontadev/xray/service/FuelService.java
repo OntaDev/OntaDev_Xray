@@ -1,9 +1,8 @@
 package com.ontadev.xray.service;
 
 import com.ontadev.libs.ioc.annotation.stereotype.Service;
+import com.ontadev.libs.message.Message;
 import com.ontadev.xray.config.XrayConfig;
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -49,10 +48,8 @@ public class FuelService {
     }
 
     public void showCharge(Player player, ItemStack lamp) {
-        Player.Spigot spigot = player.spigot();
-        if (spigot == null) return;
-
-        spigot.sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(chargeBar(lampDataService.getFuel(lamp))));
+        String charge = chargeBar(lampDataService.getFuel(lamp));
+        new Message(charge.replace(ChatColor.COLOR_CHAR, '&')).sendActionBar(player);
     }
 
     public int chargePercent(int fuel) {

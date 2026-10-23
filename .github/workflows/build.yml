@@ -25,7 +25,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: maven
+          # cache: maven не нужен: на self-hosted раннере ~/.m2 и JDK остаются на диске между запусками
 
       # com.ontadev:libs ставится в локальный .m2 этого же self-hosted раннера
       # workflow'ом OntaDev_Libs (mvn install), поэтому отдельно скачивать её не нужно

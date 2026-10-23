@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 final class CommandArgs {
     private static final int MAX_SUGGESTIONS = 40;
@@ -59,10 +58,5 @@ final class CommandArgs {
                 .filter(name -> name.startsWith(typed.toLowerCase(Locale.ROOT)))
                 .limit(MAX_SUGGESTIONS)
                 .collect(Collectors.toList());
-    }
-
-    static List<String> startingWith(Stream<String> options, String typed) {
-        String prefix = typed.toLowerCase(Locale.ROOT);
-        return options.filter(option -> option.toLowerCase(Locale.ROOT).startsWith(prefix)).collect(Collectors.toList());
     }
 }
